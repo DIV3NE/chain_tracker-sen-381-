@@ -1,0 +1,121 @@
+/* style.css */
+:root {
+    --primary: #1a237e;
+    --accent: #27ae60;
+    --secondary: #2980b9;
+    --danger: #e74c3c;
+    --bg: #f8f9fa;
+}
+
+* { box-sizing: border-box; } /* Prevents layout breaking */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    display: flex;
+    background-color: var(--bg);
+    color: #333;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background: var(--primary);
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    margin-bottom: 40px;
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.sidebar button:hover {
+    background: var(--secondary);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 300px;
+    padding: 50px;
+    flex: 1;
+}
+
+.portal-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    max-width: 700px;
+    margin-bottom: 30px;
+}
+
+.input-group { margin-bottom: 20px; }
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--primary); }
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+/* BUTTONS */
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-green { background: var(--accent); }
+.btn-blue { background: var(--secondary); }
+
+/* TERMINAL LOG */
+.terminal-log {
+    background: #1e1e1e;
+    color: #4af626;
+    padding: 20px;
+    border-radius: 12px;
+    height: 250px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    box-shadow: inset 0 0 10px #000;
+}
+
+.success { color: #4af626; border-left: 4px solid var(--accent); padding-left: 10px; margin-bottom: 10px; }
+.error { color: var(--danger); border-left: 4px solid var(--danger); padding-left: 10px; margin-bottom: 10px; font-weight: bold; }
+
+/* ERROR ANIMATION */
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}

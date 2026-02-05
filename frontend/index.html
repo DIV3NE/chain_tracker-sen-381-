@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriLedger Pro | Supply Chain</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2><i class="fas fa-seedling"></i> AgriLedger</h2>
+        <button onclick="show('farmer')"><i class="fas fa-tractor"></i> Farmer Portal</button>
+        <button onclick="show('warehouse')"><i class="fas fa-warehouse"></i> Warehouse Portal</button>
+    </div>
+
+    <div class="main-content">
+        <div id="f-view" class="portal-card">
+            <h1><i class="fas fa-clipboard-list"></i> Farmer Dispatch</h1>
+            <p>Register new products to the blockchain ledger.</p>
+            
+            <div class="input-group">
+                <label>Product Name</label>
+                <input type="text" id="p_name" placeholder="e.g., Organic Cocoa">
+            </div>
+            
+            <div class="input-group">
+                <label>Quantity (Units)</label>
+                <input type="number" id="p_qty" placeholder="e.g., 100">
+            </div>
+            
+            <button class="btn btn-green" onclick="farmerAction()">
+                <i class="fas fa-hammer"></i> Confirm & Mine Dispatch
+            </button>
+        </div>
+
+        <div id="w-view" class="portal-card" style="display:none;">
+            <h1><i class="fas fa-check-double"></i> Warehouse Handoff</h1>
+            <p>Verify quantities to trigger the Smart Contract equality check.</p>
+            
+            <div class="input-group">
+                <label>Batch ID</label>
+                <input type="number" id="b_id" placeholder="Enter Batch ID from log">
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Received Qty</label>
+                    <input type="number" id="w_rec" placeholder="From Farmer">
+                </div>
+                <div class="input-group">
+                    <label>Outgoing Qty</label>
+                    <input type="number" id="w_out" placeholder="To Company">
+                </div>
+            </div>
+            
+            <button class="btn btn-blue" onclick="warehouseAction()">
+                <i class="fas fa-file-contract"></i> Execute Smart Contract
+            </button>
+        </div>
+
+        <div class="audit-section">
+            <h3><i class="fas fa-microscope"></i> Live Blockchain Audit Trail</h3>
+            <div id="log-box" class="terminal-log">
+                <div class="log-entry">System online. Awaiting transactions...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
